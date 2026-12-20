@@ -1,4 +1,4 @@
-namespace core;
+namespace geometry_halfedge_core;
 
 import std;
 

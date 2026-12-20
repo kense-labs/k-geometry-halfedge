@@ -1,7 +1,7 @@
 namespace geometry_halfedge;
 
 import std;
-import .internal.core;
+import .internal.geometry_halfedge_core;
 
 struct HalfEdgeMesh {
     count: i64     = 0,
@@ -24,20 +24,20 @@ fn halfedge_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn next_edge(m: HalfEdgeMesh&, edge_id: i64) -> EdgeStep {
-    if m.count <= 0 || m.count > 16 || !core::valid_id(edge_id, m.count) {
+    if m.count <= 0 || m.count > 16 || !geometry_halfedge_core::valid_id(edge_id, m.count) {
         return EdgeStep { ok: false, rc: 1, .. };
     }
     let n1 = m.next[edge_id];
-    if !core::valid_id(n1, m.count) { return EdgeStep { ok: false, rc: 2, .. }; }
+    if !geometry_halfedge_core::valid_id(n1, m.count) { return EdgeStep { ok: false, rc: 2, .. }; }
     let n2 = m.next[n1];
-    if !core::valid_id(n2, m.count) { return EdgeStep { ok: false, rc: 2, .. }; }
+    if !geometry_halfedge_core::valid_id(n2, m.count) { return EdgeStep { ok: false, rc: 2, .. }; }
     let n3 = m.next[n2];
     if n3 != edge_id {
         return EdgeStep { ok: false, rc: 2, .. };
     }
     let tw = m.twin[edge_id];
     if tw >= 0 {
-        if !core::valid_id(tw, m.count) || tw == edge_id || m.twin[tw] != edge_id {
+        if !geometry_halfedge_core::valid_id(tw, m.count) || tw == edge_id || m.twin[tw] != edge_id {
             return EdgeStep { ok: false, rc: 3, .. };
         }
     }
