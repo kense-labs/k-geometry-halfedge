@@ -13,5 +13,15 @@ fn main() {
     let bad = geometry_halfedge::next_edge(m, 0);
     assert(!bad.ok && bad.rc == 2);
     assert(geometry_halfedge::halfedge_diagnostic(bad.rc) == "broken_triangle_cycle");
+
+    let b1 = geometry_halfedge::next_edge(m, 99);
+    assert(!b1.ok && b1.rc == 1);
+    m.next[2] = 0;
+    m.twin[3] = 4;
+    let b3 = geometry_halfedge::next_edge(m, 0);
+    assert(!b3.ok && b3.rc == 3);
+    assert(geometry_halfedge::halfedge_diagnostic(0) == "ok");
+    assert(geometry_halfedge::halfedge_diagnostic(1) == "edge_index_out_of_range");
+    assert(geometry_halfedge::halfedge_diagnostic(3) == "broken_twin_involution");
     print("E2E OK");
 }

@@ -1,6 +1,6 @@
 package {
     name = "geometry_halfedge"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1830 K 半边拓扑 (行业与生态 / 计算几何与工程图)"
